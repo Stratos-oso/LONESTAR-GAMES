@@ -10,6 +10,7 @@ const allowedOrigins = (
   process.env.CORS_ORIGINS ||
   "https://stratos-oso.github.io,https://lonestargames.vercel.app"
 )
+  .split(",")
   .map((origin) => origin.trim());
 
 const allowedDownloadHosts = (
