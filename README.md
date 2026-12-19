@@ -6,6 +6,7 @@
  **Website:** https://lonestargames.vercel.app/  
  **Repository:** https://github.com/Stratos-oso/LONESTAR-GAMES
  **Other Links** https://lonestarweb.my.canva.site/
+ **Port** https://editor.p5js.org/lonestarp/full/ou1m7Vz0f
 
 ---
 
@@ -68,6 +69,10 @@ When adding a game, it would be very nice if you could tell us how to get the ba
 *ShellShockers*
 
 By using specific code extraction methods with the site *duckmath* we have finally created a working port for the web game SHELLSHOCKERS that can directly connect to the real site. However, it doesn't always work. When encountering the errors "Matchmaker not available" or "1006: WebSocket Error", simply reload the page. After reloading approximately 7 times or more, wait until the whole title interface loads and then press play. Normally, it will only connect to the real site until you see an ad appear. Please turn of adblockers, as they can block the site loading.
+
+*Web Osu Mania*
+
+By cloning the GitHub Repository, setting up an OSU! API using Render, and hard work, we have created our port for the fun rhythm game OSU! MANIA. However, it doesn't always work. When encountering the error "Page Not Found" simply click the "Go Home" and it will redirect you. When encountering the error "You're offline" please try another link of the site as only the official Vercel/p5js page and GitHub Pages will work because of the limiting service from Render.
 
 
 
