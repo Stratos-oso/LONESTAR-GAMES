@@ -7,9 +7,7 @@ const CLIENT_ID = process.env.OSU_API_CLIENT_ID;
 const CLIENT_SECRET = process.env.OSU_API_CLIENT_SECRET;
 
 const allowedOrigins = (
-  process.env.CORS_ORIGINS || "https://stratos-oso.github.io"
-)
-  .split(",")
+  process.env.CORS_ORIGINS || "https://stratos-oso.github.io,https://lonestargames.vercel.app"
   .map((origin) => origin.trim());
 
 const allowedDownloadHosts = (
