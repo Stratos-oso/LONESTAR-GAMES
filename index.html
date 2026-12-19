@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LONE STAR</title>
   <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.2.0/css/all.css">
+
   <style>
     * {
       margin: 0;
@@ -48,6 +49,60 @@
       letter-spacing: 2px;
     }
 
+    /* OSU ANNOUNCEMENT BANNER */
+    .osu-announcement {
+      width: calc(100% - 40px);
+      margin: 30px auto;
+      padding: 45px 20px;
+      text-align: center;
+      background: linear-gradient(110deg, #1248c9, #7138db, #1749b8);
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(60,110,255,0.55);
+      animation: osuGlow 3s ease-in-out infinite alternate;
+    }
+
+    .osu-announcement h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 3px 15px rgba(0,0,0,0.4);
+      letter-spacing: 2px;
+    }
+
+    .osu-announcement p {
+      margin-top: 15px;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: #e5eaff;
+    }
+
+    .osu-announcement a {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 15px 35px;
+      background: white;
+      color: #2451c7;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .osu-announcement a:hover {
+      transform: scale(1.08);
+      background: #dce5ff;
+    }
+
+    @keyframes osuGlow {
+      from {
+        box-shadow: 0 0 20px rgba(60,110,255,0.4);
+      }
+      to {
+        box-shadow: 0 0 45px rgba(145,80,255,0.8);
+      }
+    }
+
     .featured {
       padding: 40px 20px;
     }
@@ -72,7 +127,7 @@
 
     .game-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+      box-shadow: 0 10px 25px rgba(255,0,0,0.3);
     }
 
     .game-card img {
@@ -105,7 +160,7 @@
     hr {
       border: none;
       height: 1px;
-      background: rgba(0, 0, 0, 0.1);
+      background: rgba(255,255,255,0.2);
       margin-bottom: 30px;
     }
 
@@ -129,7 +184,7 @@
       padding: 14px 20px;
       border: none;
       background: #ce3315;
-      color: rgb(31, 83, 255);
+      color: white;
       font-size: 1rem;
       border-radius: 0 12px 12px 0;
       cursor: pointer;
@@ -137,7 +192,7 @@
     }
 
     .search button:hover {
-      background: hsl(0, 83%, 53%);
+      background: hsl(0,83%,53%);
     }
 
     #games {
@@ -155,7 +210,7 @@
 
     #games a:hover {
       transform: scale(1.05);
-      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.934);
+      box-shadow: 0 8px 20px rgba(255,0,0,0.934);
     }
 
     #games img {
@@ -173,9 +228,14 @@
       .search input {
         width: 60%;
       }
+
+      .osu-announcement {
+        padding: 35px 15px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <nav>
@@ -183,11 +243,17 @@
     <h1>LONE STAR V2</h1>
   </nav>
 
+  <!-- OSU ANNOUNCEMENT -->
+  <div class="osu-announcement">
+    <h1>AFTER HARD WORK, OSU! Mania IS HERE! </h1>
+    <p>We built it, connected it, and finally made it happen.</p>
+    <a href="osumania/">PLAY OSU!MANIA NOW →</a>
+  </div>
+
   <section class="featured">
- <p style="font-size: 210px; font-weight: bold; background-image: linear-gradient(to bottom right, #2d5eda, #1645a3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-  Welcome to LONE STAR!
-</p>
-    </div>
+    <p style="font-size: 210px; font-weight: bold; background-image: linear-gradient(to bottom right, #2d5eda, #1645a3); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+      Welcome to LONE STAR!
+    </p>
   </section>
 
   <div class="content">
@@ -199,6 +265,7 @@
     </div>
 
     <div id="games">
+
       <a href="games/bob-the-robber-2/"><img src="images/bob-the-robber-2.png" alt="Bob The Robber 2"></a>
       <a href="games/vex7/"><img src="images/vex7.jpeg" alt="Vex 7"></a>
       <a href="games/1v1lol/"><img src="images/1v1.jpg" alt="1v1LoL"></a>
@@ -224,44 +291,55 @@
       <a href="games/Leveldevel/Leveldevilmyone.html"><img src="images/images (15).jpg" alt="Level Devil"></a>
       <a href="games/BITMYLIFE/bitlifee.html"><img src="images/images (16).jpg" alt="Bit Life"></a>
       <a href="games/bitolanes/"><img src="images/images (17).jpg" alt="Bitpanes"></a>
-      <a href="games/cookieclicker/COOKIE.html"><img src="images/images (18).jpg" alt="cookie clicker"></a>
-      <a href="games/polytrack/newpolytrack.html"><img src="images/images (19).jpg" alt="polytrack"></a>
+      <a href="games/cookieclicker/COOKIE.html"><img src="images/images (18).jpg" alt="Cookie Clicker"></a>
+      <a href="games/polytrack/newpolytrack.html"><img src="images/images (19).jpg" alt="Polytrack"></a>
       <a href="games/Peopleplaymyground/peopleplay.html"><img src="images/images (20).jpg" alt="People Play My Ground"></a>
       <a href="games/holeio/hole.html"><img src="images/download (2).jpg" alt="Hole.io"></a>
-      <a href="games/shellshockers/shell.html"><img src="images/images (21).jpg" alt="shellshockers"></a>
+      <a href="games/shellshockers/shell.html"><img src="images/images (21).jpg" alt="Shellshockers"></a>
       <a href="games/vsimposter/vsimpost.html"><img src="images/images (222).jpg" alt="Vs IMPOSTER"></a>
-      <a href="games/terraria/terraria.html"><img src="images/terr.jpg" alt="terraria"></a>
+      <a href="games/terraria/terraria.html"><img src="images/terr.jpg" alt="Terraria"></a>
       <a href="games/ultrakill/ultramykill.html"><img src="images/download.jpg" alt="ULTRAKILL"></a>
       <a href="games/issac/thebinding.html"><img src="images/repetanceCapture.JPG" alt="The Binding of Isaac"></a>
       <a href="games/tbh/thebindingofissac.html"><img src="images/wotc.jpg" alt="The Binding of Isaac"></a>
       <a href="games/among/us.html"><img src="images/among.jpg" alt="Among Us"></a>
-      <a href="games/gunmayhem/gunmayhem3.html"><img src="images/mayhem.jpg" alt="Among Us"></a>
-      <a href="games/tac/tac.html"><img src="images/tac.jpg" alt="They are Coming"></a>
+      <a href="games/gunmayhem/gunmayhem3.html"><img src="images/mayhem.jpg" alt="Gun Mayhem"></a>
+      <a href="games/tac/tac.html"><img src="images/tac.jpg" alt="They Are Coming"></a>
       <a href="games/driftboss/driftboss.html"><img src="images/db.jpg" alt="Drift Boss"></a>
       <a href="games/arcticfull/index2.html"><img src="images/arctic.JPG" alt="Arctic Full"></a>
-      <a href="games/clusterrush/clusterrush.html"><img src="images/clusterrush.jpg" alt="Arctic Full"></a>
-      <a href="games/ragdolldrop/ragdolldrop.html"><img src="images/rd.jpg" alt="Arctic Full"></a>
+      <a href="games/clusterrush/clusterrush.html"><img src="images/clusterrush.jpg" alt="Cluster Rush"></a>
+      <a href="games/ragdolldrop/ragdolldrop.html"><img src="images/rd.jpg" alt="Ragdoll Drop"></a>
       <a href="games/sls/sls.html"><img src="images/sls.jpg" alt="Super Liquid Soccer"></a>
-      <a href="games/deadlydescent/deadly.html"><img src="images/dd.jpg" alt="deadly descent"></a>
-      <a href="games/buckshot/roulette.html"><img src="images/rbr.jpg" alt="buckshot roulette"></a>
-      <a href="games/getaway/shootout.html"><img src="images/get.jpg" alt="getaway shootout"></a>
-      <a href="games/basketrandom/br.html"><img src="images/br.jpg" alt="basket random"></a>
-      <a href="games/webdashers/index.html"><img src="images/web dashers.jpg" alt="Web dashers"></a>
+      <a href="games/deadlydescent/deadly.html"><img src="images/dd.jpg" alt="Deadly Descent"></a>
+      <a href="games/buckshot/roulette.html"><img src="images/rbr.jpg" alt="Buckshot Roulette"></a>
+      <a href="games/getaway/shootout.html"><img src="images/get.jpg" alt="Getaway Shootout"></a>
+      <a href="games/basketrandom/br.html"><img src="images/br.jpg" alt="Basket Random"></a>
+      <a href="games/webdashers/index.html"><img src="images/web dashers.jpg" alt="Web Dashers"></a>
       <a href="osumania/"><img src="images/web.jpg" alt="Web osu mania"></a>
 
-
-      
-
-
-     <h6 style="text-align: center; margin-top: 5px; color: #ffffff; font-size: 14px;">&copy; 2026-9 LONE STAR. The games are the property of their respective owners.</h6>
-     <h6 style="text-align: center; margin-top: 10px; color: #ffffff; font-size: 14px;">LONE STAR is not affiliated with any of the games or their developers.</h6>
-     <h6 style="text-align: center; margin-top: 10px; color: #ffffff; font-size: 14px;">Want to add Games? </h6>
-     <button style="display: block; margin: 0 auto; padding: 10px 20px; background-color: #0077ff; color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="window.location.href='https://forms.gle/M5tsRV2sPvfb7NDT7'">Add Games</button>
-
     </div>
+
+    <h6 style="text-align: center; margin-top: 25px; color: #ffffff; font-size: 14px;">
+      &copy; 2026-9 LONE STAR. The games are the property of their respective owners.
+    </h6>
+
+    <h6 style="text-align: center; margin-top: 10px; color: #ffffff; font-size: 14px;">
+      LONE STAR is not affiliated with any of the games or their developers.
+    </h6>
+
+    <h6 style="text-align: center; margin-top: 10px; color: #ffffff; font-size: 14px;">
+      Want to add Games?
+    </h6>
+
+    <button
+      style="display: block; margin: 10px auto; padding: 10px 20px; background-color: #0077ff; color: white; border: none; border-radius: 5px; cursor: pointer;"
+      onclick="window.location.href='https://forms.gle/M5tsRV2sPvfb7NDT7'">
+      Add Games
+    </button>
+
   </div>
 
   <script src="script.js"></script>
 
 </body>
 </html>
+```
