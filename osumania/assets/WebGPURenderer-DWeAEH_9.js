@@ -1,0 +1,1 @@
+export{r as WebGPURenderer}from"./routes-DcNWoVp6.js";

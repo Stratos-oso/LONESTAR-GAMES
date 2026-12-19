@@ -1,0 +1,48 @@
+import type { HoldData } from "@/lib/beatmapParser";
+import { Container, Graphics, GraphicsContext, Sprite, Texture } from "pixi.js";
+import type { Game } from "../../game";
+import { DiamondTap } from "../tap/diamondTap";
+import { Hold } from "./hold";
+
+export class DiamondHold extends Hold {
+  protected head?: Sprite;
+
+  public static tailGraphicsContext: GraphicsContext | null;
+
+  constructor(game: Game, holdData: HoldData) {
+    super(game, holdData);
+
+    const bodyWidth =
+      this.game.scaledColumnWidth * this.game.settings.noteScale * 0.6;
+
+    this.body = Sprite.from(Texture.WHITE);
+    this.body.width = bodyWidth;
+    this.body.tint = game.laneColors[holdData.column].hold;
+
+    this.view = new Container();
+    this.view.addChild(this.body);
+    this.view.pivot.x = this.view.width / 2;
+    this.view.x =
+      holdData.column * (game.scaledColumnWidth + game.settings.laneSpacing) +
+      game.scaledColumnWidth / 2;
+    this.view.visible = false;
+
+    if (!DiamondHold.tailGraphicsContext) {
+      DiamondHold.tailGraphicsContext = new GraphicsContext()
+        .lineTo(bodyWidth / 2, -bodyWidth / 2)
+        .lineTo(bodyWidth, 0)
+        .fill("white");
+    }
+
+    const tail = new Graphics(DiamondHold.tailGraphicsContext);
+    tail.tint = game.laneColors[holdData.column].hold;
+    this.view.addChild(tail);
+
+    this.head = DiamondTap.getSprite(game, holdData.column, true);
+    this.head.x = this.body.width / 2;
+
+    this.view.addChild(this.head);
+
+    this.game.notesContainer.addChild(this.view);
+  }
+}

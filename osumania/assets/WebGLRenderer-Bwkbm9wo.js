@@ -1,0 +1,1 @@
+export{i as WebGLRenderer}from"./routes-CgcNiQW3.js";
