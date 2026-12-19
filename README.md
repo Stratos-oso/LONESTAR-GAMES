@@ -63,7 +63,15 @@ If you want something to be added or fixed, we would recommend:
 
 When adding a game, it would be very nice if you could tell us how to get the base code. To get our games, we use the methods "Inspect" "View-source" "single-file" "Ultimate Game Stash" "GitHub Repositories" and "Google"
 
-### 🎯 Suggest a Game
+### Games we recommended/ need to specify something
+
+*ShellShockers*
+
+By using specific code extraction methods with the site *duckmath* we have finally created a working port for the web game SHELLSHOCKERS that can directly connect to the real site. However, it doesn't always work. When encountering the errors "Matchmaker not available" or "1006: WebSocket Error", simply reload the page. After reloading approximately 7 times or more, wait until the whole title interface loads and then press play. Normally, it will only connect to the real site until you see an ad appear. Please turn of adblockers, as they can block the site loading.
+
+
+
+### Suggest a Game
 
 Have a game you'd like to see added?
 
@@ -77,7 +85,7 @@ All games, trademarks, images, and third-party content belong to their respectiv
 
 LONE STAR is not affiliated with or officially endorsed by the developers or publishers of the games featured on the website.
 
-## ⭐ Support
+##  Support
 
 If you enjoy LONE STAR, consider giving the repository a star!
 
