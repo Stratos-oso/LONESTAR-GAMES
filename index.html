@@ -233,10 +233,176 @@
         padding: 35px 15px;
       }
     }
+
+
+    /* LONE STAR LOADING SCREEN */
+    #ls-loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(24, 76, 155, 0.18), transparent 48%),
+        #050b18;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #ls-loading-screen.ls-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ls-loader-content {
+      width: min(520px, 100%);
+      text-align: center;
+    }
+
+    .ls-loader-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.35);
+      animation: none;
+    }
+
+    .ls-loader-title {
+      color: #fff;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 5px;
+      text-shadow: 0 2px 18px rgba(40, 105, 210, 0.28);
+    }
+
+    .ls-loader-subtitle {
+      margin-top: 9px;
+      color: #91baff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    #ls-loader-phrase {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 38px 0 24px;
+      padding: 12px 18px;
+      color: #f4f7ff;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      border: 1px solid rgba(120, 150, 195, 0.22);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      box-shadow: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    #ls-loader-phrase:hover {
+      background: rgba(54, 119, 255, 0.16);
+      border-color: rgba(120, 170, 255, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .ls-loader-hint {
+      color: #8294b8;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .ls-loader-track {
+      width: 100%;
+      height: 7px;
+      overflow: hidden;
+      margin-top: 22px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    #ls-loader-progress {
+      width: 8%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #1674ff, #9b5cff, #42d7ff);
+      box-shadow: 0 0 7px rgba(55, 137, 255, 0.35);
+      transition: width 0.45s ease;
+      animation: lsProgress 4.5s ease-out forwards;
+    }
+
+    .ls-loader-status {
+      margin-top: 13px;
+      color: #a9bce0;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @keyframes lsLogoFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes lsLogoGlow {
+      from {
+        filter: brightness(1);
+        box-shadow: 0 0 18px rgba(75,155,255,0.8), 0 0 42px rgba(35,112,255,0.7), 0 0 70px rgba(116,66,255,0.4);
+      }
+      to {
+        filter: brightness(1.18);
+        box-shadow: 0 0 28px rgba(105,190,255,1), 0 0 65px rgba(35,112,255,0.95), 0 0 110px rgba(116,66,255,0.75);
+      }
+    }
+
+    @keyframes lsProgress {
+      from { width: 8%; }
+      to { width: 88%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ls-loading-screen, #ls-loader-phrase, #ls-loader-progress {
+        transition: none;
+        animation: none;
+      }
+      .ls-loader-logo { animation: none; }
+    }
+
   </style>
 </head>
 
 <body>
+
+  <!-- LONE STAR LOADING SCREEN -->
+  <div id="ls-loading-screen" role="status" aria-label="Loading LONE STAR">
+    <div class="ls-loader-content">
+      <img class="ls-loader-logo" src="images/lsplogo1.png" alt="LONE STAR logo">
+      <div class="ls-loader-title">LONE STAR</div>
+      <div class="ls-loader-subtitle">Loading your game library</div>
+
+      <div id="ls-loader-phrase" title="Click to show another message">
+        Bypassing since 2026
+      </div>
+      <div class="ls-loader-hint">Click the message to change it</div>
+
+      <div class="ls-loader-track">
+        <div id="ls-loader-progress"></div>
+      </div>
+      <div class="ls-loader-status" id="ls-loader-status">Please wait</div>
+    </div>
+  </div>
+
 
   <nav>
     <img src="images/lsplogo1.png" alt="logo">
@@ -348,8 +514,80 @@
 
   </div>
 
+
+  <script>
+    /*
+      DEVELOPER SETTINGS:
+      Add, remove, or edit the phrases below.
+      Visitors can click the displayed phrase to cycle through them.
+    */
+    const LONE_STAR_LOADING_PHRASES = [
+      "goguardian can't stop US...",
+      "hello...",
+      "play osu mania...",
+      "fun awaiting",
+      "content keeper nightmare.",
+      "suggest some games! please?",
+      "we have working youtube go to the ice arctic.",
+      "my teacher: they are closing in on these game sites...literally their student making game sites ",
+      "it's crazy how hard my school works to get rid of these sit"
+    ];
+
+    (() => {
+      const screen = document.getElementById("ls-loading-screen");
+      const phrase = document.getElementById("ls-loader-phrase");
+      const progress = document.getElementById("ls-loader-progress");
+      const status = document.getElementById("ls-loader-status");
+
+      if (!screen || !phrase || !progress || !status) return;
+
+      let phraseIndex = 0;
+      let finished = false;
+      const loadingStartedAt = Date.now();
+      const MINIMUM_LOADING_TIME = 8000; // milliseconds; change this to adjust the intro duration
+
+      function showNextPhrase() {
+        if (!LONE_STAR_LOADING_PHRASES.length) return;
+        phraseIndex = (phraseIndex + 1) % LONE_STAR_LOADING_PHRASES.length;
+        phrase.textContent = LONE_STAR_LOADING_PHRASES[phraseIndex];
+      }
+
+      phrase.addEventListener("click", showNextPhrase);
+
+      // Rotate messages automatically while the page is loading.
+      const phraseTimer = window.setInterval(showNextPhrase, 5000);
+
+      function finishLoading() {
+        if (finished) return;
+        finished = true;
+
+        const elapsed = Date.now() - loadingStartedAt;
+        const remaining = Math.max(0, MINIMUM_LOADING_TIME - elapsed);
+
+        window.setTimeout(() => {
+          progress.style.animation = "none";
+          progress.style.width = "100%";
+          status.textContent = "Ready";
+
+          window.clearInterval(phraseTimer);
+
+          window.setTimeout(() => {
+            screen.classList.add("ls-loaded");
+            window.setTimeout(() => screen.remove(), 700);
+          }, 450);
+        }, remaining);
+      }
+
+      window.addEventListener("load", finishLoading, { once: true });
+
+      // Handles cases where this script runs after the load event.
+      if (document.readyState === "complete") {
+        finishLoading();
+      }
+    })();
+  </script>
+
   <script src="script.js"></script>
 
 </body>
 </html>
-```
