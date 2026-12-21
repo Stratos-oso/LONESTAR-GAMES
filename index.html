@@ -264,13 +264,16 @@
     }
 
     .ls-loader-logo {
-      width: 92px;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 24px;
+      width: 200px;
+      height: 200px;
+      max-width: 70vw;
+      object-fit: contain;
+      border-radius: 0;
       margin-bottom: 22px;
-      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: none;
       animation: none;
+      opacity: 1;
+      transition: opacity 0.3s ease;
     }
 
     .ls-loader-title {
@@ -387,7 +390,7 @@
   <!-- LONE STAR LOADING SCREEN -->
   <div id="ls-loading-screen" role="status" aria-label="Loading LONE STAR">
     <div class="ls-loader-content">
-      <img class="ls-loader-logo" src="images/lsplogo1.png" alt="LONE STAR logo">
+      <img class="ls-loader-logo" src="images/lonestarsleep.png" alt="LONE STAR logo">
       <div class="ls-loader-title">LONE STAR</div>
       <div class="ls-loader-subtitle">Loading your game library</div>
 
@@ -522,6 +525,7 @@
       Add, remove, or edit the phrases below.
       Visitors can click the displayed phrase to cycle through them.
     */
+
     const LONE_STAR_LOADING_PHRASES = [
       "goguardian can't stop US...",
       "hello...",
@@ -539,13 +543,30 @@
       const phrase = document.getElementById("ls-loader-phrase");
       const progress = document.getElementById("ls-loader-progress");
       const status = document.getElementById("ls-loader-status");
+      const mascot = screen?.querySelector(".ls-loader-logo");
 
-      if (!screen || !phrase || !progress || !status) return;
+      if (!screen || !phrase || !progress || !status || !mascot) return;
 
       let phraseIndex = 0;
       let finished = false;
       const loadingStartedAt = Date.now();
-      const MINIMUM_LOADING_TIME = 8000; // milliseconds; change this to adjust the intro duration
+      const MINIMUM_LOADING_TIME = 8000; // Change this to adjust the intro duration.
+
+      // Preload the happy mascot while the sleepy mascot is displayed.
+      // IMPORTANT: images/lonestarhappy.png must exist in your repository.
+      const happyMascot = new Image();
+      let happyMascotLoaded = false;
+
+      happyMascot.onload = () => {
+        happyMascotLoaded = true;
+        console.log("LONE STAR happy mascot loaded.");
+      };
+
+      happyMascot.onerror = () => {
+        console.error("Could not load images/lonestarhappy.png. Check the exact filename and the images folder.");
+      };
+
+      happyMascot.src = new URL("images/lonestarhappy.png", document.baseURI).href;
 
       function showNextPhrase() {
         if (!LONE_STAR_LOADING_PHRASES.length) return;
@@ -554,8 +575,6 @@
       }
 
       phrase.addEventListener("click", showNextPhrase);
-
-      // Rotate messages automatically while the page is loading.
       const phraseTimer = window.setInterval(showNextPhrase, 5000);
 
       function finishLoading() {
@@ -569,14 +588,31 @@
           progress.style.animation = "none";
           progress.style.width = "100%";
           status.textContent = "Ready";
-
           window.clearInterval(phraseTimer);
 
-          window.setTimeout(() => {
-            screen.classList.add("ls-loaded");
-            window.setTimeout(() => screen.remove(), 700);
-          }, 450);
+          // Switch to the happy mascot only after its image has loaded successfully.
+          // If the file is missing, keep the sleepy mascot instead of showing broken-image text.
+          if (happyMascotLoaded && happyMascot.naturalWidth > 0) {
+            mascot.style.opacity = "0";
+
+            window.setTimeout(() => {
+              mascot.src = happyMascot.src;
+              mascot.alt = "LONE STAR happy mascot";
+              mascot.style.opacity = "1";
+              fadeOutLoadingScreen();
+            }, 300);
+          } else {
+            console.error("Happy mascot was not ready; keeping the sleepy mascot.");
+            fadeOutLoadingScreen();
+          }
         }, remaining);
+      }
+
+      function fadeOutLoadingScreen() {
+        window.setTimeout(() => {
+          screen.classList.add("ls-loaded");
+          window.setTimeout(() => screen.remove(), 700);
+        }, 450);
       }
 
       window.addEventListener("load", finishLoading, { once: true });
