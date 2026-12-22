@@ -466,7 +466,6 @@
       <a href="games/shellshockers/shell.html"><img src="images/images (21).jpg" alt="Shellshockers"></a>
       <a href="games/vsimposter/vsimpost.html"><img src="images/images (222).jpg" alt="Vs IMPOSTER"></a>
       <a href="games/terraria/terraria.html"><img src="images/terr.jpg" alt="Terraria"></a>
-      <a href="games/ultrakill/ultramykill.html"><img src="images/download.jpg" alt="ULTRAKILL"></a>
       <a href="games/issac/thebinding.html"><img src="images/repetanceCapture.JPG" alt="The Binding of Isaac"></a>
       <a href="games/tbh/thebindingofissac.html"><img src="images/wotc.jpg" alt="The Binding of Isaac"></a>
       <a href="games/among/us.html"><img src="images/among.jpg" alt="Among Us"></a>
@@ -492,6 +491,13 @@
       <a href="games/Games/happywheels/index.html"><img src="games/Games/happywheels/b.png" alt="happy wheels"></a>
       <a href="games/people-playground/index.html"><img src="images/images (20).jpg" alt="people playground"></a>
       <a href="games/ultrakill/index.html"><img src="images/download.jpg" alt="ultrakill"></a>
+      <a href="games/Games/HexGL/index.html"><img src="games/Games/HexGL/Hexgl-image-1.jpg" alt="hex gl"></a>
+      <a href="games/Games/basketball-stars/index.html"><img src="images/basketballstars.jpg" alt="basketball stars"></a>
+      <a href="games/Games/madalin-stunt-cars-2/index.html"><img src="games/Games/madalin-stunt-cars-2/img/logo.jpg" alt="MADELIN STUNT CARS 2"></a>
+      <a href="games/Games/madalin-stunt-cars-3/index.html"><img src="games/Games/madalin-stunt-cars-3/img/index.jpg" alt="MADELIN STUNT CARS 3"></a>
+      <a href="games/Games/superhot/index.html"><img src="games/Games/superhot/hot.jpg" alt="superhot"></a>
+      <a href="games/doom2d/doom2d.html"><img src="games/doom2d/doom2d.jpg" alt="doom2d"></a>
+      
 
 
 
@@ -519,110 +525,115 @@
   </div>
 
 
-  <script>
-    /*
-      DEVELOPER SETTINGS:
-      Add, remove, or edit the phrases below.
-      Visitors can click the displayed phrase to cycle through them.
-    */
+<script>
+/* DEVELOPER SETTINGS: Add, remove, or edit the phrases below. Visitors can click the displayed phrase to cycle through them. */
+const LONE_STAR_LOADING_PHRASES = [
+  "goguardian can't stop US...",
+  "hello...",
+  "play osu mania...",
+  "fun awaiting",
+  "content keeper nightmare.",
+  "suggest some games! please?",
+  "we have working youtube go to the ice arctic.",
+  "my teacher: they are closing in on these game sites...literally their student making game sites ",
+  "it's crazy how hard my school works to get rid of these sites"
+];
 
-    const LONE_STAR_LOADING_PHRASES = [
-      "goguardian can't stop US...",
-      "hello...",
-      "play osu mania...",
-      "fun awaiting",
-      "content keeper nightmare.",
-      "suggest some games! please?",
-      "we have working youtube go to the ice arctic.",
-      "my teacher: they are closing in on these game sites...literally their student making game sites ",
-      "it's crazy how hard my school works to get rid of these sites"
-    ];
+(() => {
+  const screen = document.getElementById("ls-loading-screen");
+  const phrase = document.getElementById("ls-loader-phrase");
+  const progress = document.getElementById("ls-loader-progress");
+  const status = document.getElementById("ls-loader-status");
+  const mascot = screen?.querySelector(".ls-loader-logo");
+  if (!screen || !phrase || !progress || !status || !mascot) return;
 
-    (() => {
-      const screen = document.getElementById("ls-loading-screen");
-      const phrase = document.getElementById("ls-loader-phrase");
-      const progress = document.getElementById("ls-loader-progress");
-      const status = document.getElementById("ls-loader-status");
-      const mascot = screen?.querySelector(".ls-loader-logo");
+  let phraseIndex = 0;
+  let finished = false;
+  let switchedToHappy = false;
 
-      if (!screen || !phrase || !progress || !status || !mascot) return;
+  const loadingStartedAt = Date.now();
+  const MINIMUM_LOADING_TIME = 8000; // Intro duration in milliseconds.
 
-      let phraseIndex = 0;
-      let finished = false;
-      const loadingStartedAt = Date.now();
-      const MINIMUM_LOADING_TIME = 8000; // Change this to adjust the intro duration.
+  // Update this path if your happy mascot has a different filename or extension.
+  const happyMascotUrl = new URL("images/lonestarhappy.png", document.baseURI).href;
+  const happyMascot = new Image();
+  let happyMascotLoaded = false;
 
-      // Preload the happy mascot while the sleepy mascot is displayed.
-      // IMPORTANT: images/lonestarhappy.png must exist in your repository.
-      const happyMascot = new Image();
-      let happyMascotLoaded = false;
+  const happyMascotReady = new Promise((resolve) => {
+    happyMascot.onload = () => {
+      happyMascotLoaded = happyMascot.naturalWidth > 0;
+      resolve(happyMascotLoaded);
+    };
+    happyMascot.onerror = () => {
+      console.error("Failed to load happy mascot at:", happyMascotUrl);
+      resolve(false);
+    };
+    happyMascot.src = happyMascotUrl;
+    if (happyMascot.complete && happyMascot.naturalWidth > 0) {
+      happyMascotLoaded = true;
+      resolve(true);
+    }
+  });
 
-      happyMascot.onload = () => {
-        happyMascotLoaded = true;
-        console.log("LONE STAR happy mascot loaded.");
-      };
+  function showNextPhrase() {
+    if (!LONE_STAR_LOADING_PHRASES.length) return;
+    phraseIndex = (phraseIndex + 1) % LONE_STAR_LOADING_PHRASES.length;
+    phrase.textContent = LONE_STAR_LOADING_PHRASES[phraseIndex];
+  }
 
-      happyMascot.onerror = () => {
-        console.error("Could not load images/lonestarhappy.png. Check the exact filename and the images folder.");
-      };
+  phrase.addEventListener("click", showNextPhrase);
+  const phraseTimer = window.setInterval(showNextPhrase, 5000);
 
-      happyMascot.src = new URL("images/lonestarhappy.png", document.baseURI).href;
+  function wait(ms) {
+    return new Promise(resolve => window.setTimeout(resolve, ms));
+  }
 
-      function showNextPhrase() {
-        if (!LONE_STAR_LOADING_PHRASES.length) return;
-        phraseIndex = (phraseIndex + 1) % LONE_STAR_LOADING_PHRASES.length;
-        phrase.textContent = LONE_STAR_LOADING_PHRASES[phraseIndex];
-      }
+  async function switchToHappy() {
+    if (switchedToHappy) return;
+    const loaded = happyMascotLoaded || await Promise.race([
+      happyMascotReady,
+      wait(3000).then(() => false)
+    ]);
+    if (!loaded || !happyMascot.naturalWidth) return;
 
-      phrase.addEventListener("click", showNextPhrase);
-      const phraseTimer = window.setInterval(showNextPhrase, 5000);
+    switchedToHappy = true;
+    mascot.style.opacity = "0";
+    await wait(250);
+    mascot.src = happyMascot.src;
+    mascot.alt = "LONE STAR happy mascot";
+    mascot.style.opacity = "1";
+  }
 
-      function finishLoading() {
-        if (finished) return;
-        finished = true;
+  // Trigger the switch around 65% of the loading time so it's clearly visible before exit.
+  window.setTimeout(() => {
+    if (!finished) switchToHappy();
+  }, Math.floor(MINIMUM_LOADING_TIME * 0.65));
 
-        const elapsed = Date.now() - loadingStartedAt;
-        const remaining = Math.max(0, MINIMUM_LOADING_TIME - elapsed);
+  async function finishLoading() {
+    if (finished) return;
+    finished = true;
 
-        window.setTimeout(() => {
-          progress.style.animation = "none";
-          progress.style.width = "100%";
-          status.textContent = "Ready";
-          window.clearInterval(phraseTimer);
+    const elapsed = Date.now() - loadingStartedAt;
+    const remaining = Math.max(0, MINIMUM_LOADING_TIME - elapsed);
+    await wait(remaining);
 
-          // Switch to the happy mascot only after its image has loaded successfully.
-          // If the file is missing, keep the sleepy mascot instead of showing broken-image text.
-          if (happyMascotLoaded && happyMascot.naturalWidth > 0) {
-            mascot.style.opacity = "0";
+    await switchToHappy();
+    status.textContent = "Ready!";
+    progress.style.animation = "none";
+    progress.style.width = "100%";
 
-            window.setTimeout(() => {
-              mascot.src = happyMascot.src;
-              mascot.alt = "LONE STAR happy mascot";
-              mascot.style.opacity = "1";
-              fadeOutLoadingScreen();
-            }, 300);
-          } else {
-            console.error("Happy mascot was not ready; keeping the sleepy mascot.");
-            fadeOutLoadingScreen();
-          }
-        }, remaining);
-      }
+    await wait(600);
+    window.clearInterval(phraseTimer);
+    screen.classList.add("ls-loaded");
+  }
 
-      function fadeOutLoadingScreen() {
-        window.setTimeout(() => {
-          screen.classList.add("ls-loaded");
-          window.setTimeout(() => screen.remove(), 700);
-        }, 450);
-      }
-
-      window.addEventListener("load", finishLoading, { once: true });
-
-      // Handles cases where this script runs after the load event.
-      if (document.readyState === "complete") {
-        finishLoading();
-      }
-    })();
-  </script>
+  if (document.readyState === "complete") {
+    finishLoading();
+  } else {
+    window.addEventListener("load", finishLoading, { once: true });
+  }
+})();
+</script>
 
   <script src="script.js"></script>
 
